@@ -26,6 +26,7 @@ export default defineConfig({
           globPatterns: ["**/*.{js,css,png,svg,ico,woff2,webmanifest}"],
           navigateFallback: null,
           cleanupOutdatedCaches: true,
+          importScripts: ["/push-sw.js"],
           runtimeCaching: [
             {
               urlPattern: ({ request, url }) =>

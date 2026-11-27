@@ -36,3 +36,19 @@ select cron.schedule(
 );
 
 -- Vérifier : select * from cron.job;  Historique : select * from cron.job_run_details order by start_time desc limit 10;
+
+-- Tâche 3.4 : notifications Push sur téléphones et ordinateurs, chaque minute (anti-doublon par appareil).
+select cron.unschedule('verification-push-dcop')
+where exists (select 1 from cron.job where jobname = 'verification-push-dcop');
+
+select cron.schedule(
+  'verification-push-dcop',
+  '* * * * *',
+  $$
+  select net.http_post(
+    url := '<ADRESSE_DU_SITE>/api/public/push',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization', 'Bearer <CRON_SECRET>'),
+    body := '{"action":"robot"}'::jsonb
+  );
+  $$
+);

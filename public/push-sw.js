@@ -1,0 +1,35 @@
+// Gestion des notifications Push DCOP (importé par le Service Worker généré).
+self.addEventListener("push", (event) => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch { d = { body: event.data ? event.data.text() : "" }; }
+  event.waitUntil(
+    self.registration.showNotification(d.title || "Alerte DCOP", {
+      body: d.body || "",
+      tag: d.tag || "dcop",
+      renotify: true,
+      requireInteraction: !d.test,
+      icon: "/icon-192.png",
+      badge: "/icon-192.png",
+      data: { url: d.url || "/service-prive" },
+      actions: [{ action: "consulter", title: "Consulter" }],
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = new URL((event.notification.data && event.notification.data.url) || "/service-prive", self.location.origin).href;
+  event.waitUntil(
+    (async () => {
+      const fenetres = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const f of fenetres) {
+        if (new URL(f.url).origin === self.location.origin && "focus" in f) {
+          await f.focus();
+          if ("navigate" in f) await f.navigate(url);
+          return;
+        }
+      }
+      await self.clients.openWindow(url);
+    })(),
+  );
+});
