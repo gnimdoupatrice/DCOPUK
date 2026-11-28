@@ -7,6 +7,7 @@ import { logHistorique } from "@/lib/historique";
 import { EquipeDcop, compterEnAttente } from "@/components/dcop/EquipeDcop";
 import { peutAgir, peutGererEquipe, type Acces } from "@/lib/equipe";
 import { InstallPwa } from "@/components/dcop/InstallPwa";
+import { PushNotifications } from "@/components/dcop/PushNotifications";
 import type { Session } from "@supabase/supabase-js";
 import {
   AlertTriangle,
@@ -353,6 +354,17 @@ function Espace({ email }: { email: string }) {
 
   const actives = useMemo(() => registre.filter((c) => !c.archived), [registre]);
   const selected = registre.find((c) => c.id === selectedId) ?? null;
+  // La notification ouvre la fiche après connexion, sans contourner les droits.
+  useEffect(() => {
+    const ouvrirNotification = () => {
+      const match = /^#convention=([0-9a-f-]{36})$/i.exec(window.location.hash);
+      const id = match?.[1];
+      if (id && registre.some((c) => c.id === id)) setSelectedId(id);
+    };
+    ouvrirNotification();
+    window.addEventListener("hashchange", ouvrirNotification);
+    return () => window.removeEventListener("hashchange", ouvrirNotification);
+  }, [registre]);
 
   async function supprimer(c: Convention) {
     try {
@@ -557,6 +569,8 @@ function Espace({ email }: { email: string }) {
             </div>
           </div>
         </section>
+
+        {accesCharge && !lectureSeule && <PushNotifications />}
 
         {/* Registre */}
         <section ref={registreRef} className="scroll-mt-4 rounded-xl bg-card p-5 shadow-sm">

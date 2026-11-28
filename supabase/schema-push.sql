@@ -21,10 +21,10 @@ create policy "push_mes_appareils_lecture" on public.dcop_push_abonnements
   for select to authenticated using (user_id = auth.uid());
 drop policy if exists "push_mes_appareils_ajout" on public.dcop_push_abonnements;
 create policy "push_mes_appareils_ajout" on public.dcop_push_abonnements
-  for insert to authenticated with check (user_id = auth.uid());
+  for insert to authenticated with check (user_id = auth.uid() and public.dcop_peut_ecrire());
 drop policy if exists "push_mes_appareils_maj" on public.dcop_push_abonnements;
 create policy "push_mes_appareils_maj" on public.dcop_push_abonnements
-  for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+  for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid() and public.dcop_peut_ecrire());
 drop policy if exists "push_mes_appareils_retrait" on public.dcop_push_abonnements;
 create policy "push_mes_appareils_retrait" on public.dcop_push_abonnements
   for delete to authenticated using (user_id = auth.uid());
@@ -53,3 +53,53 @@ end $$;
 drop trigger if exists dcop_revoquer_push_trg on public.dcop_roles;
 create trigger dcop_revoquer_push_trg after update of actif on public.dcop_roles
   for each row execute function public.dcop_revoquer_push();
+
+-- Mise à niveau idempotente : les anciennes quittances sont des succès.
+alter table public.dcop_push_abonnements add column if not exists dernier_test_le timestamptz;
+alter table public.convention_push_envois add column if not exists statut text not null default 'envoye';
+alter table public.convention_push_envois add column if not exists tentatives integer not null default 1;
+alter table public.convention_push_envois add column if not exists definitif boolean not null default false;
+alter table public.convention_push_envois add column if not exists prochaine_tentative timestamptz;
+alter table public.convention_push_envois add column if not exists motif_erreur text;
+alter table public.convention_push_envois add column if not exists reservation_id uuid;
+
+-- Réservation atomique : même avec deux appels cron simultanés, un événement
+-- n'est réservé qu'une fois. Une réservation abandonnée expire après 5 minutes.
+create or replace function public.dcop_reserver_push(p_appareil uuid, p_ticket uuid, p_evenements jsonb)
+returns table(convention_id uuid, moment_evenement timestamptz)
+language plpgsql security definer set search_path = public as $$
+begin
+  if jsonb_typeof(p_evenements) <> 'array' or jsonb_array_length(p_evenements) > 100 then
+    raise exception 'Lot de notifications invalide';
+  end if;
+  return query
+  insert into public.convention_push_envois as r
+    (convention_id, moment_evenement, abonnement_id, statut, tentatives, prochaine_tentative, reservation_id)
+  select (e->>'id')::uuid, (e->>'moment')::timestamptz, p_appareil, 'en_cours', 1, now() + interval '5 minutes', p_ticket
+  from jsonb_array_elements(p_evenements) as e
+  on conflict on constraint convention_push_envois_pkey do update
+    set statut = 'en_cours', tentatives = r.tentatives + 1,
+      prochaine_tentative = now() + interval '5 minutes', reservation_id = p_ticket
+    where r.statut <> 'envoye' and not r.definitif and r.tentatives < 3
+      and (r.prochaine_tentative is null or r.prochaine_tentative <= now())
+  returning r.convention_id, r.moment_evenement;
+end $$;
+revoke all on function public.dcop_reserver_push(uuid, uuid, jsonb) from public, anon, authenticated;
+grant execute on function public.dcop_reserver_push(uuid, uuid, jsonb) to service_role;
+
+-- Test limité à un envoi par appareil et par minute, contrôlé en base.
+create or replace function public.dcop_reserver_test_push(p_appareil uuid, p_user uuid)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  update public.dcop_push_abonnements set dernier_test_le = now()
+    where id = p_appareil and user_id = p_user
+      and (dernier_test_le is null or dernier_test_le <= now() - interval '1 minute');
+  return found;
+end $$;
+revoke all on function public.dcop_reserver_test_push(uuid, uuid) from public, anon, authenticated;
+grant execute on function public.dcop_reserver_test_push(uuid, uuid) to service_role;
+
+-- Les fonctions de trigger ne doivent pas être appelables comme RPC publiques.
+revoke all on function public.dcop_revoquer_push() from public, anon, authenticated;
+grant execute on function public.dcop_revoquer_push() to service_role;
+notify pgrst, 'reload schema';

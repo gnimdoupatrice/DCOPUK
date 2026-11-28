@@ -15,6 +15,7 @@ import { Route as ServicePriveRouteImport } from './routes/service-prive'
 import { Route as ApiPublicAlertesEmailRouteImport } from './routes/api/public/alertes-email'
 import { Route as ApiPublicCorbeilleRouteImport } from './routes/api/public/corbeille'
 import { Route as ApiPublicEnrolementRouteImport } from './routes/api/public/enrolement'
+import { Route as ApiPublicPushRouteImport } from './routes/api/public/push'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const ApiPublicEnrolementRoute = ApiPublicEnrolementRouteImport.update({
   path: '/api/public/enrolement',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPushRoute = ApiPublicPushRouteImport.update({
+  id: '/api/public/push',
+  path: '/api/public/push',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/api/public/alertes-email': typeof ApiPublicAlertesEmailRoute
   '/api/public/corbeille': typeof ApiPublicCorbeilleRoute
   '/api/public/enrolement': typeof ApiPublicEnrolementRoute
+  '/api/public/push': typeof ApiPublicPushRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/api/public/alertes-email': typeof ApiPublicAlertesEmailRoute
   '/api/public/corbeille': typeof ApiPublicCorbeilleRoute
   '/api/public/enrolement': typeof ApiPublicEnrolementRoute
+  '/api/public/push': typeof ApiPublicPushRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,6 +79,7 @@ export interface FileRoutesById {
   '/api/public/alertes-email': typeof ApiPublicAlertesEmailRoute
   '/api/public/corbeille': typeof ApiPublicCorbeilleRoute
   '/api/public/enrolement': typeof ApiPublicEnrolementRoute
+  '/api/public/push': typeof ApiPublicPushRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -81,6 +90,7 @@ export interface FileRouteTypes {
     | '/api/public/alertes-email'
     | '/api/public/corbeille'
     | '/api/public/enrolement'
+    | '/api/public/push'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -89,6 +99,7 @@ export interface FileRouteTypes {
     | '/api/public/alertes-email'
     | '/api/public/corbeille'
     | '/api/public/enrolement'
+    | '/api/public/push'
   id:
     | '__root__'
     | '/'
@@ -97,6 +108,7 @@ export interface FileRouteTypes {
     | '/api/public/alertes-email'
     | '/api/public/corbeille'
     | '/api/public/enrolement'
+    | '/api/public/push'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -106,6 +118,7 @@ export interface RootRouteChildren {
   ApiPublicAlertesEmailRoute: typeof ApiPublicAlertesEmailRoute
   ApiPublicCorbeilleRoute: typeof ApiPublicCorbeilleRoute
   ApiPublicEnrolementRoute: typeof ApiPublicEnrolementRoute
+  ApiPublicPushRoute: typeof ApiPublicPushRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -152,6 +165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicEnrolementRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/push': {
+      id: '/api/public/push'
+      path: '/api/public/push'
+      fullPath: '/api/public/push'
+      preLoaderRoute: typeof ApiPublicPushRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -162,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAlertesEmailRoute: ApiPublicAlertesEmailRoute,
   ApiPublicCorbeilleRoute: ApiPublicCorbeilleRoute,
   ApiPublicEnrolementRoute: ApiPublicEnrolementRoute,
+  ApiPublicPushRoute: ApiPublicPushRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

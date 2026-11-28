@@ -1,5 +1,14 @@
 # Dernière phase DCOP
 
+## Tâche 3.4 — Notifications Push PWA
+
+- [ ] Finaliser l’envoi protégé, le regroupement, les quittances et les reprises limitées.
+- [ ] Ajouter activation, désactivation, test et gestion des appareils dans l’espace privé.
+- [ ] Ajouter le lien vers la convention, les protections des abonnements et les tests.
+- [ ] Documenter les clés VAPID et les scripts à appliquer sur Vercel et la base externe.
+- [ ] Vérifier la réception réelle sur appareils — nécessite clés VAPID, scripts et compte DCOP actif.
+- Tâche 3.3 en pause, conformément à la demande.
+
 ## Tâche 3.2 — Corbeille réversible
 
 - [x] Brancher la mise en corbeille dans le registre et la fiche détaillée.

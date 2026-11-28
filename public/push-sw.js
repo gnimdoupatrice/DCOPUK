@@ -18,7 +18,12 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const url = new URL((event.notification.data && event.notification.data.url) || "/service-prive", self.location.origin).href;
+  // Le payload ne doit jamais pouvoir ouvrir un site externe ou une autre section.
+  let cible;
+  try { cible = new URL(event.notification.data?.url || "/service-prive", self.location.origin); }
+  catch { cible = new URL("/service-prive", self.location.origin); }
+  const url = cible.origin === self.location.origin && cible.pathname === "/service-prive"
+    ? cible.href : new URL("/service-prive", self.location.origin).href;
   event.waitUntil(
     (async () => {
       const fenetres = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
