@@ -2,10 +2,10 @@
 
 ## Tâche 3.4 — Notifications Push PWA
 
-- [ ] Finaliser l’envoi protégé, le regroupement, les quittances et les reprises limitées.
-- [ ] Ajouter activation, désactivation, test et gestion des appareils dans l’espace privé.
-- [ ] Ajouter le lien vers la convention, les protections des abonnements et les tests.
-- [ ] Documenter les clés VAPID et les scripts à appliquer sur Vercel et la base externe.
+- [x] Finaliser l’envoi protégé, le regroupement, les quittances et les reprises limitées.
+- [x] Ajouter activation, désactivation, test et gestion des appareils dans l’espace privé.
+- [x] Ajouter le lien vers la convention, les protections des abonnements et les tests.
+- [x] Documenter les clés VAPID et les scripts à appliquer sur Vercel et la base externe (`supabase/push-configuration.md`).
 - [ ] Vérifier la réception réelle sur appareils — nécessite clés VAPID, scripts et compte DCOP actif.
 - Tâche 3.3 en pause, conformément à la demande.
 

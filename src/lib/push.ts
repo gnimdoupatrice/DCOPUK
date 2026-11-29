@@ -1,9 +1,10 @@
 import { supabase } from './supabase';
+import { contextePwaRefuse } from './pwa-contexte';
 
 export type AppareilPush = { id: string; appareil: string; endpoint: string; cree_le: string; dernier_envoi_le: string | null };
 
 export function supportPush(): 'compatible' | 'ios-installation' | 'indisponible' | 'apercu' {
-  if (!import.meta.env.PROD || window.self !== window.top || /^(id-preview|preview)(?:-[a-z0-9]+)?--/.test(window.location.hostname)) return 'apercu';
+  if (contextePwaRefuse(import.meta.env.PROD, window.location.hostname, window.self !== window.top, window.location.search)) return 'apercu';
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (ios && !window.matchMedia('(display-mode: standalone)').matches && !(navigator as Navigator & { standalone?: boolean }).standalone) return 'ios-installation';
   return window.isSecureContext && 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window ? 'compatible' : 'indisponible';

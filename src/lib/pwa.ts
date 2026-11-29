@@ -1,6 +1,7 @@
 // Seul module autorisé à enregistrer le Service Worker (jamais en aperçu / dev).
+import { contextePwaRefuse } from './pwa-contexte';
+
 function contexteRefuse(): boolean {
-  const h = window.location.hostname;
   const inIframe = (() => {
     try {
       return window.self !== window.top;
@@ -8,19 +9,7 @@ function contexteRefuse(): boolean {
       return true;
     }
   })();
-  return (
-    !import.meta.env.PROD ||
-    inIframe ||
-    h.startsWith("id-preview--") ||
-    h.startsWith("preview--") ||
-    h === "lovableproject.com" ||
-    h.endsWith(".lovableproject.com") ||
-    h === "lovableproject-dev.com" ||
-    h.endsWith(".lovableproject-dev.com") ||
-    h === "beta.lovable.dev" ||
-    h.endsWith(".beta.lovable.dev") ||
-    new URLSearchParams(window.location.search).get("sw") === "off"
-  );
+  return contextePwaRefuse(import.meta.env.PROD, window.location.hostname, inIframe, window.location.search);
 }
 
 export async function enregistrerServiceWorker() {
@@ -29,7 +18,7 @@ export async function enregistrerServiceWorker() {
     const regs = await navigator.serviceWorker.getRegistrations();
     await Promise.all(
       regs
-        .filter((r) => r.active?.scriptURL.endsWith("/sw.js") || r.installing?.scriptURL.endsWith("/sw.js"))
+        .filter((r) => [r.active, r.installing, r.waiting].some((w) => w && new URL(w.scriptURL).pathname === '/sw.js'))
         .map((r) => r.unregister()),
     );
     return;
