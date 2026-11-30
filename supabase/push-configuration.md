@@ -50,6 +50,8 @@ Attention : une tâche SQL réussie prouve seulement que l'appel a été program
 
 ## 4. Vérifier la réception réelle
 
+Après déploiement de la correction d’activation, `/push-sw.js` doit répondre avec du JavaScript (HTTP 200). Il est enregistré directement, à la place de `/sw.js`, avec la même portée : les abonnements existants ne sont pas volontairement supprimés. L’installation depuis l’écran d’accueil est conservée ; ce worker de notifications ne fournit pas de navigation hors ligne et ne met pas les pages privées en cache. Le bouton Activer réessaie l’enregistrement et affiche une erreur explicite si le fichier est absent ou si son installation échoue.
+
 - Ouvrez le **site public**, pas l'aperçu Lovable, et connectez-vous avec un compte DCOP actif.
 - Sur iPhone/iPad : iOS 16.4 minimum, ajout à l'écran d'accueil, puis ouverture depuis l'icône.
 - Cliquez sur **Activer** et acceptez l'autorisation, puis **Tester**. Un seul test par appareil et par minute est autorisé.

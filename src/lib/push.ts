@@ -1,5 +1,6 @@
 import { supabase } from './supabase';
 import { contextePwaRefuse } from './pwa-contexte';
+import { obtenirServiceWorkerPush } from './pwa';
 
 export type AppareilPush = { id: string; appareil: string; endpoint: string; cree_le: string; dernier_envoi_le: string | null };
 
@@ -29,13 +30,7 @@ export async function appelerPush(body?: { action: 'test'; abonnementId: string 
 }
 
 export async function servicePush(): Promise<ServiceWorkerRegistration> {
-  const registration = await navigator.serviceWorker.getRegistration('/');
-  if (registration?.active) return registration;
-  // Ne jamais laisser l’écran en attente infinie lorsque le SW n’est pas disponible.
-  return Promise.race([
-    navigator.serviceWorker.ready,
-    new Promise<never>((_, reject) => window.setTimeout(() => reject(new Error('L’application se prépare. Rechargez la page puis réessayez.')), 8000)),
-  ]);
+  return obtenirServiceWorkerPush();
 }
 
 export function nomAppareilPush(): string {

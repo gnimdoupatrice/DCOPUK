@@ -2,6 +2,9 @@
 
 ## Tâche 3.4 — Notifications Push PWA
 
+- [x] Corriger l’activation avec le worker de notifications directement servi sur Vercel, sans dépendre de `/sw.js` absent.
+- [ ] Redéployer cette correction sur Vercel et vérifier Activer puis Tester avec un compte actif — déploiement externe et appareil requis.
+
 - [x] Finaliser l’envoi protégé, le regroupement, les quittances et les reprises limitées.
 - [x] Ajouter activation, désactivation, test et gestion des appareils dans l’espace privé.
 - [x] Ajouter le lien vers la convention, les protections des abonnements et les tests.

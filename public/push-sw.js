@@ -1,4 +1,7 @@
-// Gestion des notifications Push DCOP (importé par le Service Worker généré).
+// Worker de notifications DCOP, enregistré directement ; aucun cache de pages privées.
+self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()));
+self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+
 self.addEventListener("push", (event) => {
   let d = {};
   try { d = event.data ? event.data.json() : {}; } catch { d = { body: event.data ? event.data.text() : "" }; }
