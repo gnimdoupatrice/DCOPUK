@@ -8,6 +8,7 @@ import { EquipeDcop, compterEnAttente } from "@/components/dcop/EquipeDcop";
 import { peutAgir, peutGererEquipe, type Acces } from "@/lib/equipe";
 import { InstallPwa } from "@/components/dcop/InstallPwa";
 import { PushNotifications } from "@/components/dcop/PushNotifications";
+import { PrivateHeader } from "@/components/dcop/PrivateHeader";
 import type { Session } from "@supabase/supabase-js";
 import {
   AlertTriangle,
@@ -23,7 +24,6 @@ import {
   FileText,
   Layers,
   Lock,
-  LogOut,
   Pencil,
   Plus,
   Search,
@@ -505,41 +505,15 @@ function Espace({ email }: { email: string }) {
 
   return (
     <div className="min-h-screen bg-muted font-body">
-      <header className="bg-uk-blue text-primary-foreground shadow">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-card p-1.5">
-              <img src={ukEmblem} alt="Université de Kara" className="h-full w-full object-contain" />
-            </span>
-            <div>
-              <p className="font-display text-xl font-bold">Espace Privé DCOP</p>
-              <p className="text-xs opacity-80">Veille & alertes — Conventions et partenariats</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 text-sm sm:gap-3">
-            <Link to="/" className="inline-flex items-center gap-1 rounded-md border border-primary-foreground/40 px-2.5 py-1.5 font-semibold hover:bg-primary-foreground/10" title="Retour au Service Public">
-              ← <span className="sm:hidden">Public</span><span className="hidden sm:inline">Service Public</span>
-            </Link>
-            <span className="hidden opacity-80 md:inline">{email}</span>
-            <button onClick={() => setShowCorbeille(true)} className="inline-flex items-center gap-1.5 rounded-md border border-primary-foreground/40 px-2.5 py-1.5 font-semibold hover:bg-primary-foreground/10">
-              <Trash2 className="h-4 w-4" /> Corbeille
-              {corbeille.length > 0 && <span className="rounded-full bg-primary-foreground/15 px-1.5 text-xs font-bold">{corbeille.length}</span>}
-            </button>
-            {directeur && (
-              <button onClick={() => setShowEquipe(true)} className="relative inline-flex items-center gap-1.5 rounded-md border border-primary-foreground/40 px-2.5 py-1.5 font-semibold hover:bg-primary-foreground/10">
-                Équipe
-                {enAttente > 0 && <span className="rounded-full bg-uk-gold px-1.5 text-xs font-bold text-uk-navy">{enAttente}</span>}
-              </button>
-            )}
-            <button
-              onClick={() => supabase.auth.signOut()}
-              className="inline-flex items-center gap-1.5 rounded-md bg-uk-gold px-3 py-1.5 font-semibold text-uk-navy hover:brightness-105"
-            >
-              <LogOut className="h-4 w-4" /> Déconnexion
-            </button>
-          </div>
-        </div>
-      </header>
+      <PrivateHeader
+        email={email}
+        directeur={directeur}
+        corbeilleCount={corbeille.length}
+        pendingCount={enAttente}
+        onCorbeille={() => setShowCorbeille(true)}
+        onEquipe={() => setShowEquipe(true)}
+        onSignOut={() => void supabase.auth.signOut()}
+      />
 
       {lectureSeule && (
         <div className="bg-uk-orange/15 px-4 py-3 text-center text-sm font-semibold text-uk-orange">

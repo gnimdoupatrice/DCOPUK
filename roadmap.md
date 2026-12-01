@@ -1,5 +1,9 @@
 # Dernière phase DCOP
 
+## Navigation mobile de l’espace privé
+
+- [x] Compacter les actions de navigation sans changer les droits ; contrôle isolé de la barre et des clics à 320, 360, 393, 640, 768 et 1280 px, sans débordement. Session réelle non accessible depuis cet environnement.
+
 ## Tâche 3.4 — Notifications Push PWA
 
 - [x] Corriger l’activation avec le worker de notifications directement servi sur Vercel, sans dépendre de `/sw.js` absent.
