@@ -8,6 +8,7 @@ import { EquipeDcop, compterEnAttente } from "@/components/dcop/EquipeDcop";
 import { peutAgir, peutGererEquipe, type Acces } from "@/lib/equipe";
 import { InstallPwa } from "@/components/dcop/InstallPwa";
 import { PushNotifications } from "@/components/dcop/PushNotifications";
+import { Button } from "@/components/ui/button";
 import { PrivateHeader } from "@/components/dcop/PrivateHeader";
 import type { Session } from "@supabase/supabase-js";
 import {
@@ -192,7 +193,7 @@ function Login() {
 }
 
 const inputCls =
-  "mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-uk-blue focus:ring-2 focus:ring-uk-blue/20";
+  "mt-1 min-w-0 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-uk-blue focus:ring-2 focus:ring-uk-blue/20";
 
 /* ---------------- Espace privé ---------------- */
 
@@ -504,7 +505,7 @@ function Espace({ email }: { email: string }) {
   }
 
   return (
-    <div className="min-h-screen bg-muted font-body">
+    <div className="dcop-private min-h-screen bg-muted font-body">
       <PrivateHeader
         email={email}
         directeur={directeur}
@@ -520,7 +521,7 @@ function Espace({ email }: { email: string }) {
           Votre compte est en attente d’activation par le Directeur : consultation seule, aucune modification possible.
         </div>
       )}
-      <main onClickCapture={bloquer} className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
+      <main onClickCapture={bloquer} className="mx-auto w-full min-w-0 max-w-7xl space-y-8 px-4 py-8 sm:px-6">
         {/* Cockpit */}
         <section>
           <h2 className="mb-4 text-lg font-bold text-uk-blue">Cockpit de synthèse</h2>
@@ -535,7 +536,7 @@ function Espace({ email }: { email: string }) {
             <p className="mb-3 text-center text-sm font-semibold text-foreground">Répartition par pôle</p>
             <div className="flex flex-wrap justify-center gap-3">
               {stats.parPole.map(({ pole, n }) => (
-                <div key={pole} className="flex w-full items-center justify-between gap-3 rounded-xl border border-border bg-background px-4 py-3 sm:w-[260px]">
+                <div key={pole} className="flex min-w-0 flex-[1_1_15rem] items-center justify-between gap-3 rounded-xl border border-border bg-background px-4 py-3">
                   <span className="min-w-0 text-sm text-foreground/80">{pole}</span>
                   <span className="shrink-0 text-lg font-bold text-uk-blue">{loading ? "…" : n}</span>
                 </div>
@@ -547,7 +548,7 @@ function Espace({ email }: { email: string }) {
         {accesCharge && !lectureSeule && <PushNotifications />}
 
         {/* Registre */}
-        <section ref={registreRef} className="scroll-mt-4 rounded-xl bg-card p-5 shadow-sm">
+        <section ref={registreRef} className="min-w-0 scroll-mt-4 rounded-xl bg-card p-3 sm:p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-lg font-bold text-uk-blue">
               {showArchived ? "Conventions clôturées / archivées" : "Registre des conventions"}
@@ -581,8 +582,8 @@ function Espace({ email }: { email: string }) {
             </div>
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-[1fr_220px_200px]">
-            <div className="relative">
+          <div className="mt-4 dcop-fields">
+            <div className="relative dcop-field-wide">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 value={q}
@@ -628,37 +629,37 @@ function Espace({ email }: { email: string }) {
           {loadError && <p className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{loadError}</p>}
 
           <p className="mt-3 text-xs text-muted-foreground">Cliquez sur une ligne pour ouvrir la fiche détaillée.</p>
-          <div className="mt-2 overflow-x-auto rounded-xl border border-border">
-            <table className="w-full min-w-[1150px] text-left text-sm">
+          <div className="mt-2 min-w-0 rounded-xl border border-border">
+            <table className="dcop-table text-left text-sm">
               <thead className="border-b-2 border-uk-gold bg-uk-blue text-xs uppercase tracking-wide text-primary-foreground">
                 <tr>
-                  <th onClick={() => handleSort("statut")} className="cursor-pointer px-3 py-2.5 font-semibold hover:bg-uk-navy">
+                  <th data-sort="true" onClick={() => handleSort("statut")} className="cursor-pointer px-3 py-2.5 font-semibold hover:bg-uk-navy">
                     <span className="inline-flex items-center gap-1">
                       Statut {sortKey === "statut" ? (sortAsc ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />) : <ArrowUpDown className="h-3.5 w-3.5 opacity-50" />}
                     </span>
                   </th>
-                  <th onClick={() => handleSort("partenaire_nom")} className="cursor-pointer px-3 py-2.5 font-semibold hover:bg-uk-navy">
+                  <th data-sort="true" onClick={() => handleSort("partenaire_nom")} className="cursor-pointer px-3 py-2.5 font-semibold hover:bg-uk-navy">
                     <span className="inline-flex items-center gap-1">
                       Partenaire {sortKey === "partenaire_nom" ? (sortAsc ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />) : <ArrowUpDown className="h-3.5 w-3.5 opacity-50" />}
                     </span>
                   </th>
-                  <th onClick={() => handleSort("pole")} className="cursor-pointer px-3 py-2.5 font-semibold hover:bg-uk-navy">
+                  <th data-sort="true" onClick={() => handleSort("pole")} className="cursor-pointer px-3 py-2.5 font-semibold hover:bg-uk-navy">
                     <span className="inline-flex items-center gap-1">
                       Pôle / Cadre {sortKey === "pole" ? (sortAsc ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />) : <ArrowUpDown className="h-3.5 w-3.5 opacity-50" />}
                     </span>
                   </th>
                   <th className="px-3 py-2.5 font-semibold">Thématique</th>
-                  <th onClick={() => handleSort("date_signature")} className="cursor-pointer px-3 py-2.5 font-semibold hover:bg-uk-navy">
+                  <th data-sort="true" onClick={() => handleSort("date_signature")} className="cursor-pointer px-3 py-2.5 font-semibold hover:bg-uk-navy">
                     <span className="inline-flex items-center gap-1">
                       Signature {sortKey === "date_signature" ? (sortAsc ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />) : <ArrowUpDown className="h-3.5 w-3.5 opacity-50" />}
                     </span>
                   </th>
-                  <th onClick={() => handleSort("date_echeance")} className="cursor-pointer px-3 py-2.5 font-semibold hover:bg-uk-navy">
+                  <th data-sort="true" onClick={() => handleSort("date_echeance")} className="cursor-pointer px-3 py-2.5 font-semibold hover:bg-uk-navy">
                     <span className="inline-flex items-center gap-1">
                       Échéance {sortKey === "date_echeance" ? (sortAsc ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />) : <ArrowUpDown className="h-3.5 w-3.5 opacity-50" />}
                     </span>
                   </th>
-                  <th onClick={() => handleSort("jours")} className="cursor-pointer px-3 py-2.5 font-semibold hover:bg-uk-navy">
+                  <th data-sort="true" onClick={() => handleSort("jours")} className="cursor-pointer px-3 py-2.5 font-semibold hover:bg-uk-navy">
                     <span className="inline-flex items-center gap-1">
                       Jours restants {sortKey === "jours" ? (sortAsc ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />) : <ArrowUpDown className="h-3.5 w-3.5 opacity-50" />}
                     </span>
@@ -691,7 +692,7 @@ function Espace({ email }: { email: string }) {
                         alarmeActiveId === c.id ? "animate-pulse bg-destructive/10 ring-2 ring-inset ring-destructive/50" : ""
                       }`}
                     >
-                      <td className="px-4 py-4">
+                      <td data-label="Statut" className="px-4 py-4">
                         <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${STATUT_INFO[c.statut].className}`}>
                           <span className="h-1.5 w-1.5 rounded-full bg-current" />
                           {STATUT_INFO[c.statut].label}
@@ -702,7 +703,7 @@ function Espace({ email }: { email: string }) {
                           </p>
                         )}
                       </td>
-                      <td className="px-4 py-4">
+                      <td data-label="Partenaire" data-full="true" className="px-4 py-4">
                         <p className="flex items-center gap-1.5 font-semibold text-foreground">
                           {c.partenaire_nom}
                           {c.pdf_path && <FileText className="h-3.5 w-3.5 shrink-0 text-uk-blue" aria-label="PDF joint" />}
@@ -728,19 +729,19 @@ function Espace({ email }: { email: string }) {
                           );
                         })()}
                       </td>
-                      <td className="px-4 py-4">
+                      <td data-label="Pôle / Cadre" className="px-4 py-4">
                         <p className="font-medium text-foreground">{c.pole}</p>
                         <p className="mt-0.5 text-xs text-muted-foreground">{c.cadre_juridique}</p>
                       </td>
-                      <td className="px-4 py-4 text-foreground/80">{c.thematique || "—"}</td>
-                      <td className="px-4 py-4 whitespace-nowrap tabular-nums">{formatDate(c.date_signature)}</td>
-                      <td className="px-4 py-4 whitespace-nowrap tabular-nums">{formatDate(c.date_echeance)}</td>
-                      <td className="px-4 py-4 text-center">
+                      <td data-label="Thématique" className="px-4 py-4 text-foreground/80">{c.thematique || "—"}</td>
+                      <td data-label="Signature" className="px-4 py-4 whitespace-nowrap tabular-nums">{formatDate(c.date_signature)}</td>
+                      <td data-label="Échéance" className="px-4 py-4 whitespace-nowrap tabular-nums">{formatDate(c.date_echeance)}</td>
+                      <td data-label="Jours restants" className="px-4 py-4 text-center">
                         <span className={`inline-block rounded-md px-2 py-1 text-xs font-bold tabular-nums ${c.jours < 0 ? "bg-muted text-muted-foreground" : c.jours <= 60 ? "bg-uk-orange/15 text-uk-orange" : "bg-uk-blue/10 text-uk-blue"}`}>
                           {c.jours < 0 ? "Échue" : `J-${c.jours}`}
                         </span>
                       </td>
-                      <td className="px-4 py-4 text-xs">
+                      <td data-label="Préavis & Alerte" data-full="true" className="px-4 py-4 text-xs">
                         <div className="space-y-1.5">
                           <div className="rounded-lg border border-border bg-background px-2.5 py-1.5">
                             <p className="font-semibold text-foreground">{c.preavis_mois == null ? "Sans préavis" : `Préavis : ${c.preavis_mois} mois`}</p>
@@ -762,8 +763,8 @@ function Espace({ email }: { email: string }) {
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-4">
-                        <div className="flex items-center justify-center gap-2" onClick={(e) => e.stopPropagation()}>
+                      <td data-label="Actions" data-full="true" className="px-4 py-4">
+                        <div className="flex flex-wrap items-center justify-start gap-2" onClick={(e) => e.stopPropagation()}>
                           <button
                             type="button"
                             onClick={() => setSelectedId(c.id)}
@@ -852,7 +853,7 @@ function Espace({ email }: { email: string }) {
       )}
       {showEquipe && <EquipeDcop moi={""} onClose={() => setShowEquipe(false)} onChanged={() => void compterEnAttente().then(setEnAttente)} />}
       {refus && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/50 p-4" onClick={() => setRefus(false)}>
+        <div className="dcop-private fixed inset-0 z-[90] flex items-center justify-center bg-black/50 p-4" onClick={() => setRefus(false)}>
           <div className="max-w-sm rounded-2xl bg-card p-6 text-center shadow-2xl">
             <p className="font-bold text-uk-blue">Compte non activé</p>
             <p className="mt-2 text-sm text-foreground/80">Votre compte n’est pas encore activé par le Directeur. Vous pouvez consulter, mais pas modifier.</p>
@@ -861,7 +862,7 @@ function Espace({ email }: { email: string }) {
         </div>
       )}
       {resumeConnexion && !alarmeActiveId && !actives.some((c) => etatAlerte(c) === "sonnerie") && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/50 p-4" onClick={() => setResumeConnexion(false)}>
+        <div className="dcop-private fixed inset-0 z-[80] flex items-center justify-center bg-black/50 p-4" onClick={() => setResumeConnexion(false)}>
           <div className="w-full max-w-md rounded-2xl bg-card p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <h2 className="font-heading text-lg font-bold text-uk-blue">Bienvenue — point de situation</h2>
             <p className="mt-1 text-xs text-muted-foreground">Synthèse du registre des conventions à votre connexion.</p>
@@ -876,7 +877,7 @@ function Espace({ email }: { email: string }) {
         </div>
       )}
       {infoCreation && (
-        <div className="fixed inset-0 z-[85] flex items-center justify-center bg-black/50 p-4" onClick={() => setInfoCreation(null)}>
+        <div className="dcop-private fixed inset-0 z-[85] flex items-center justify-center bg-black/50 p-4" onClick={() => setInfoCreation(null)}>
           <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-card p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <h2 className="font-heading text-lg font-bold text-uk-green">✓ Convention enregistrée avec succès</h2>
             <dl className="mt-3 space-y-1 text-sm">
@@ -925,15 +926,16 @@ function Kpi({
   onClick: () => void;
 }) {
   return (
-    <button
+    <Button
+      variant="outline"
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`w-[calc(50%-0.5rem)] rounded-2xl border bg-card p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:w-[220px] ${
+      className={`flex h-auto min-w-0 flex-[1_1_10rem] flex-col items-stretch gap-0 rounded-2xl border bg-card p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-5 ${
         active ? "border-uk-blue ring-2 ring-uk-blue/30" : "border-border"
       }`}
     >
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex w-full items-start justify-between gap-2">
         <p className={`text-3xl font-extrabold tracking-tight ${tone}`}>
           {loading ? <span className="inline-block h-8 w-10 animate-pulse rounded bg-muted" /> : value}
         </p>
@@ -942,7 +944,7 @@ function Kpi({
         </span>
       </div>
       <p className="mt-2 text-sm font-medium leading-snug text-muted-foreground">{label}</p>
-    </button>
+    </Button>
   );
 }
 
@@ -1254,16 +1256,16 @@ function ConventionForm({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-foreground/50 p-4 sm:py-10">
-      <form onSubmit={submit} className="w-full max-w-2xl rounded-2xl bg-card p-6 shadow-2xl sm:p-8">
-        <div className="flex items-center justify-between">
+    <div className="dcop-private fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-foreground/50 p-4 sm:py-10">
+      <form onSubmit={submit} className="min-w-0 w-full max-w-2xl rounded-2xl bg-card p-4 sm:p-6 shadow-2xl sm:p-8">
+        <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
           <h3 className="text-lg font-bold text-uk-blue">{!initial ? "Nouvelle convention" : stabilise ? "Compléter la convention" : "Modifier la convention"}</h3>
           <button type="button" onClick={onClose} aria-label="Fermer" className="text-muted-foreground hover:text-foreground">
             <X className="h-5 w-5" />
           </button>
         </div>
         {!initial && brouillonRestaure && (
-          <div className="mt-3 flex items-center justify-between gap-2 rounded-lg bg-muted px-3 py-2 text-xs">
+          <div className="mt-3 flex min-w-0 flex-wrap items-center justify-between gap-3 gap-2 rounded-lg bg-muted px-3 py-2 text-xs">
             <span>Brouillon restauré : votre saisie précédente a été récupérée.</span>
             <button type="button" onClick={viderBrouillon} className="font-semibold text-uk-blue underline">Vider le brouillon</button>
           </div>
@@ -1316,24 +1318,24 @@ function ConventionForm({
 
         {cadreFinal && (
           <Step n={3} title="Informations contractuelles">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <Field label={"Partenaire contractant *" + cad(lockCore)} className="sm:col-span-3">
+            <div className="dcop-fields">
+              <Field label={"Partenaire contractant *" + cad(lockCore)} className="dcop-field-full">
                 <input required disabled={lockCore} value={nom} onChange={(e) => setNom(e.target.value)} className={inputCls + lk(lockCore)} />
               </Field>
               <Field label={"Pays *" + cad(lockCore)}>
                 <input required disabled={lockCore} value={pays} onChange={(e) => setPays(e.target.value)} className={inputCls + lk(lockCore)} />
               </Field>
-              <Field label={"Ville" + cad(lockVille)} className="sm:col-span-2">
+              <Field label={"Ville" + cad(lockVille)} className="dcop-field-wide">
                 <input disabled={lockVille} value={ville} onChange={(e) => setVille(e.target.value)} className={inputCls + lk(lockVille)} />
               </Field>
-              <div className="sm:col-span-3">
+              <div className="dcop-field-full">
                 {gele ? (
                   <p className="text-xs text-muted-foreground">E-mails d'alerte : {emailsAlerte.join(", ") || "aucun"}</p>
                 ) : (
                   <EmailsAlerteInput value={emailsAlerte} onChange={setEmailsAlerte} label="E-mail(s) du partenaire qui recevra l'alerte" />
                 )}
               </div>
-              <div className="sm:col-span-3 rounded-lg border border-border p-3">
+              <div className="dcop-field-full rounded-lg border border-border p-3">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-uk-blue">Points focaux bipartites</p>
                 {initial ? (
                   <p className="text-xs text-muted-foreground">Les points focaux se gèrent depuis la fiche détaillée de la convention, à tout moment.</p>
@@ -1350,7 +1352,7 @@ function ConventionForm({
                   />
                 )}
               </div>
-              <Field label={"Thématique / domaine d'intervention" + cad(lockThem)} className="sm:col-span-3">
+              <Field label={"Thématique / domaine d'intervention" + cad(lockThem)} className="dcop-field-full">
                 <input disabled={lockThem} value={thematique} onChange={(e) => setThematique(e.target.value)} className={inputCls + lk(lockThem)} />
               </Field>
 
@@ -1359,7 +1361,7 @@ function ConventionForm({
               </Field>
               <div className="block text-xs font-medium text-muted-foreground">
                 Durée convenue{cad(lockCore)}
-                <div className="mt-1 grid grid-cols-2 gap-2">
+                <div className="mt-1 dcop-fields">
                   <select aria-label="Années" disabled={lockCore} value={dureeAns} onChange={(e) => appliquerDuree(e.target.value, dureeMois)} className={inputCls.replace("mt-1 ", "") + lk(lockCore)}>
                     <option value="">Années</option>
                     {Array.from({ length: 11 }, (_, i) => (
@@ -1377,7 +1379,7 @@ function ConventionForm({
               <Field label={"Date de fin de l'accord (échéance) *" + cad(lockCore)}>
                 <input type="date" required disabled={lockCore} min={signature || undefined} value={dateEcheance} onChange={(e) => saisirEcheance(e.target.value)} className={inputCls + lk(lockCore)} />
               </Field>
-              <p className="sm:col-span-3 rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
+              <p className="dcop-field-full rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground">
                 Durée réelle : <span className="font-semibold text-uk-blue">{libelleDureeDetaillee(detail)}</span>
                 <span className="ml-1">— choisissez années + mois, ou saisissez librement la date de fin au calendrier.</span>
               </p>
@@ -1385,7 +1387,7 @@ function ConventionForm({
               <Field label={"Préavis de dénonciation (mois, optionnel)" + cad(lockPreavis)}>
                 <input type="number" min={0} disabled={lockPreavis} value={preavis} placeholder="Optionnel" onChange={(e) => setPreavis(e.target.value)} className={inputCls + lk(lockPreavis)} />
               </Field>
-              <Field label={"Reconduction" + cad(lockCore)} className="sm:col-span-2">
+              <Field label={"Reconduction" + cad(lockCore)} className="dcop-field-wide">
                 <select disabled={lockCore} value={reconduction} onChange={(e) => setReconduction(e.target.value)} className={inputCls + lk(lockCore)}>
                   <option>Non reconductible</option>
                   <option>Expresse</option>
@@ -1393,9 +1395,9 @@ function ConventionForm({
                 </select>
               </Field>
 
-              <div className="sm:col-span-3 block text-xs font-medium text-muted-foreground">
+              <div className="dcop-field-full block text-xs font-medium text-muted-foreground">
                 Programmation assistée de l'alerte (temps avant la fin)
-                <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className="mt-1 dcop-fields">
                   {(["ans", "mois", "semaines", "jours"] as const).map((k) => (
                     <select
                       key={k}
@@ -1422,16 +1424,16 @@ function ConventionForm({
                 </p>
                 {reboursErreur && !lockCore && <p className="mt-1 rounded-md bg-destructive/10 px-2 py-1 font-semibold text-destructive">{reboursErreur}</p>}
               </div>
-              <Field label={"Date de l'alerte *" + cad(lockCore)} className="sm:col-span-2">
+              <Field label={"Date de l'alerte *" + cad(lockCore)} className="dcop-field-wide">
                 <input type="date" required disabled={lockCore} value={dateAlerte} min={bornes.min || undefined} max={bornes.max || undefined} onChange={(e) => { setDateAlerte(e.target.value); setRebours(REBOURS_VIDE); }} className={inputCls + lk(lockCore)} />
               </Field>
               <Field label={"Heure de l'alerte *" + cad(lockCore)}>
                 <input type="time" required disabled={lockCore} value={heureAlerte} onChange={(e) => setHeureAlerte(e.target.value)} className={inputCls + lk(lockCore)} />
               </Field>
-              {alerteErreur && !lockCore && <p className="sm:col-span-3 rounded-md bg-destructive/10 px-3 py-2 text-xs font-semibold text-destructive">{alerteErreur}</p>}
+              {alerteErreur && !lockCore && <p className="dcop-field-full rounded-md bg-destructive/10 px-3 py-2 text-xs font-semibold text-destructive">{alerteErreur}</p>}
 
 
-              <Field label={(initial?.pdf_path ? (lockPdf ? "PDF officiel déjà joint" : "Remplacer le PDF officiel scanné") : "Document PDF officiel scanné (optionnel)") + cad(lockPdf)} className="sm:col-span-3">
+              <Field label={(initial?.pdf_path ? (lockPdf ? "PDF officiel déjà joint" : "Remplacer le PDF officiel scanné") : "Document PDF officiel scanné (optionnel)") + cad(lockPdf)} className="dcop-field-full">
                 <input type="file" accept="application/pdf" disabled={lockPdf} onChange={(e) => setPdf(e.target.files?.[0] ?? null)} className={inputCls + lk(lockPdf)} />
               </Field>
             </div>
@@ -1463,7 +1465,7 @@ function ConventionForm({
 
         {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
 
-        <div className="mt-6 flex justify-end gap-3">
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
           <button type="button" onClick={onClose} className="rounded-md border border-border px-4 py-2 text-sm">
             Annuler
           </button>

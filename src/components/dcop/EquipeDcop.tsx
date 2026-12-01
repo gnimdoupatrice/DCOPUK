@@ -47,9 +47,9 @@ export function EquipeDcop({ moi, onClose, onChanged }: { moi: string; onClose: 
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex justify-end bg-foreground/40" onClick={onClose}>
-      <div className="h-full w-full max-w-2xl overflow-y-auto bg-card shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between bg-uk-blue px-5 py-4 text-primary-foreground">
+    <div className="dcop-private fixed inset-0 z-40 flex justify-end bg-foreground/40" onClick={onClose}>
+      <div className="min-w-0 h-full w-full max-w-2xl overflow-y-auto bg-card shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 bg-uk-blue px-5 py-4 text-primary-foreground">
           <h2 className="font-display text-lg font-bold">Équipe DCOP & accès</h2>
           <button onClick={onClose} aria-label="Fermer"><X className="h-5 w-5" /></button>
         </div>
@@ -62,8 +62,8 @@ export function EquipeDcop({ moi, onClose, onChanged }: { moi: string; onClose: 
               <Link2 className="h-4 w-4" /> Générer un lien d’invitation
             </button>
             {lien && (
-              <div className="mt-3 flex gap-2">
-                <input readOnly value={lien} className="min-w-0 flex-1 rounded-md border border-input bg-muted px-2 py-1.5 text-xs" onFocus={(e) => e.target.select()} />
+              <div className="mt-3 flex flex-wrap gap-2">
+                <input readOnly value={lien} className="min-w-0 flex-[1_1_12rem] rounded-md border border-input bg-muted px-2 py-1.5 text-xs" onFocus={(e) => e.target.select()} />
                 <button onClick={() => { void navigator.clipboard.writeText(lien); setCopie(true); }} className="inline-flex items-center gap-1 rounded-md bg-uk-blue px-3 text-xs font-semibold text-primary-foreground">
                   <Copy className="h-3.5 w-3.5" /> {copie ? "Copié" : "Copier"}
                 </button>
@@ -76,12 +76,12 @@ export function EquipeDcop({ moi, onClose, onChanged }: { moi: string; onClose: 
             {membres.length === 0 && <p className="text-sm text-muted-foreground">Aucun agent enrôlé pour l’instant.</p>}
             {membres.map((m) => (
               <div key={m.user_id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-3">
-                <div className="min-w-0 text-sm">
+                <div className="min-w-0 flex-[1_1_14rem] text-sm">
                   <p className="font-semibold text-foreground">{m.prenom} {m.nom} <span className="font-normal text-muted-foreground">— {m.poste}</span></p>
                   <p className="text-xs text-muted-foreground">{m.pole} · {m.email} · {m.telephone}</p>
                   <p className="text-xs text-muted-foreground">Enrôlé le {new Date(m.cree_le).toLocaleDateString("fr-FR")}</p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
                   <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${m.actif ? "bg-uk-green/15 text-uk-green" : "bg-uk-orange/15 text-uk-orange"}`}>
                     {m.actif ? "Actif" : "En attente d’activation"}
                   </span>

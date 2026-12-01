@@ -360,12 +360,12 @@ export function CriticalAlarm({
   const heureAffichee = activeConvention.heure_alerte || "00:00";
 
   return (
-    <div className="fixed inset-x-0 top-0 z-[70] flex justify-center p-3 animate-in fade-in slide-in-from-top-4">
-      <div className="w-full max-w-xl overflow-hidden rounded-2xl border-2 border-destructive bg-card shadow-2xl">
-        <div className="flex items-center justify-between bg-destructive px-4 py-3 text-destructive-foreground">
-          <div className="flex items-center gap-2">
+    <div className="dcop-private fixed inset-x-0 top-0 max-h-dvh items-start overflow-y-auto z-[70] flex justify-center p-3 animate-in fade-in slide-in-from-top-4">
+      <div className="min-w-0 w-full max-w-xl rounded-2xl border-2 border-destructive bg-card shadow-2xl">
+        <div className="flex min-w-0 items-center justify-between bg-destructive px-4 py-3 text-destructive-foreground">
+          <div className="flex min-w-0 items-center gap-2">
             <BellRing className={`h-6 w-6 shrink-0 ${isRinging ? "animate-bounce" : ""}`} />
-            <div>
+            <div className="min-w-0">
               <p className="font-bold">ALERTE CONVENTION — ALERTE EN ATTENTE D'ARBITRAGE</p>
               <p className="text-xs opacity-90">Heure de consigne : {heureAffichee}</p>
             </div>
@@ -374,11 +374,11 @@ export function CriticalAlarm({
 
         <div className="space-y-4 p-5 text-sm text-foreground">
           {isRinging ? (
-            <div className="flex gap-2">
+            <div className="flex min-w-0 flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => sirene.current?.resume()}
-                className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-xs font-semibold text-destructive"
+                className="flex min-w-0 flex-[1_1_12rem] items-center justify-center gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-xs font-semibold text-destructive"
               >
                 <Volume2 className="h-4 w-4 animate-pulse" /> Vous n'entendez rien ? Cliquez ici
               </button>
@@ -416,7 +416,7 @@ export function CriticalAlarm({
 
 
           {!showSnoozeInput ? (
-            <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-end">
+            <div className="flex flex-wrap gap-2 pt-2 sm:justify-end">
               <button
                 type="button"
                 onClick={() => setShowSnoozeInput(true)}
@@ -439,7 +439,7 @@ export function CriticalAlarm({
               <p className="font-semibold text-foreground">
                 Choisir la date et l'heure précise du prochain rappel :
               </p>
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <div className="dcop-fields items-center">
                 <input
                   type="datetime-local"
                   value={snoozeDateTime}

@@ -13,7 +13,7 @@ type PrivateHeaderProps = {
   onSignOut: () => void;
 };
 
-const actionClass = 'relative h-11 w-11 shrink-0 border-primary-foreground/40 bg-transparent px-0 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground sm:w-auto sm:gap-1.5 sm:px-2.5';
+const actionClass = 'relative h-auto min-h-11 min-w-11 border-primary-foreground/40 bg-transparent px-3 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground sm:gap-1.5 sm:px-2.5';
 
 export function PrivateHeader({ email, directeur, corbeilleCount, pendingCount, onCorbeille, onEquipe, onSignOut }: PrivateHeaderProps) {
   return (
@@ -28,7 +28,7 @@ export function PrivateHeader({ email, directeur, corbeilleCount, pendingCount, 
             <p className="text-xs opacity-80">Veille & alertes — Conventions et partenariats</p>
           </div>
         </div>
-        <nav aria-label="Navigation de l’espace privé" className="col-span-2 flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
+        <nav aria-label="Navigation de l’espace privé" className="col-span-2 flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto sm:gap-3">
           <Button asChild variant="outline" className={actionClass} title="Retour au Service Public" aria-label="Retour au Service Public">
             <Link to="/"><ArrowLeft /><span className="hidden sm:inline">Service Public</span></Link>
           </Button>
@@ -43,7 +43,7 @@ export function PrivateHeader({ email, directeur, corbeilleCount, pendingCount, 
               {pendingCount > 0 && <span className="absolute -right-1 -top-1 min-w-4 rounded-full bg-uk-gold px-1 text-center text-xs font-bold text-uk-navy sm:static">{pendingCount}</span>}
             </Button>
           )}
-          <Button onClick={onSignOut} title="Déconnexion" aria-label="Déconnexion" className="h-11 w-11 shrink-0 bg-uk-gold px-0 text-uk-navy hover:bg-uk-gold/90 sm:w-auto sm:px-3">
+          <Button onClick={onSignOut} title="Déconnexion" aria-label="Déconnexion" className="h-auto min-h-11 min-w-11 bg-uk-gold px-3 text-uk-navy hover:bg-uk-gold/90 sm:px-3">
             <LogOut /><span className="hidden sm:inline">Déconnexion</span>
           </Button>
         </nav>
