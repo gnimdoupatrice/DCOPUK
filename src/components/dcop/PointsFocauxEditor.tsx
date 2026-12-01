@@ -3,7 +3,7 @@ import { Bell, Mail, Phone, Plus, Trash2, UserRound } from "lucide-react";
 import { pointFocalVide, validerPointFocal, type InstitutionFocal, type PointFocalSaisie } from "@/lib/projets";
 
 const inputCls =
-  "mt-1 min-w-0 w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-sm text-foreground outline-none focus:border-uk-blue focus:ring-2 focus:ring-uk-blue/20";
+  "mt-1 w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-sm text-foreground outline-none focus:border-uk-blue focus:ring-2 focus:ring-uk-blue/20";
 
 type Item = PointFocalSaisie & { id?: string };
 
@@ -19,7 +19,7 @@ export function PointsFocauxEditor({
   busy?: boolean | undefined;
 }) {
   return (
-    <div className="dcop-columns">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <Colonne type="universite" titre="Points focaux — Université de Kara" tone="border-uk-blue/40 bg-uk-blue/5" titreCls="text-uk-blue" items={items} onAdd={onAdd} onRemove={onRemove} busy={busy} />
       <Colonne type="partenaire" titre="Points focaux — Partenaire" tone="border-uk-green/40 bg-uk-green/5" titreCls="text-uk-green" items={items} onAdd={onAdd} onRemove={onRemove} busy={busy} />
     </div>
@@ -61,13 +61,13 @@ function Colonne({
   }
 
   return (
-    <div className={`min-w-0 rounded-xl border p-3 ${tone}`}>
+    <div className={`rounded-xl border p-3 ${tone}`}>
       <p className={`text-xs font-bold uppercase tracking-wide ${titreCls}`}>{titre}</p>
       <div className="mt-2 space-y-2">
         {liste.length === 0 && <p className="text-xs text-muted-foreground">Aucun point focal.</p>}
         {liste.map(({ it, i }) => (
-          <div key={it.id ?? i} className="flex min-w-0 flex-wrap items-start justify-between gap-2 rounded-lg bg-card p-2 text-xs shadow-sm">
-            <div className="min-w-0 flex-[1_1_10rem]">
+          <div key={it.id ?? i} className="flex items-start justify-between gap-2 rounded-lg bg-card p-2 text-xs shadow-sm">
+            <div className="min-w-0">
               <p className="flex items-center gap-1 font-semibold text-foreground">
                 <UserRound className="h-3.5 w-3.5 shrink-0" /> {it.prenom} {it.nom}
               </p>
@@ -84,7 +84,7 @@ function Colonne({
       </div>
       {ouvert ? (
         <div className="mt-2 space-y-1.5 rounded-lg bg-card p-2 text-xs text-muted-foreground">
-          <div className="dcop-fields">
+          <div className="grid grid-cols-2 gap-2">
             <label>Nom *<input value={p.nom} onChange={(e) => setP({ ...p, nom: e.target.value })} className={inputCls} /></label>
             <label>Prénom *<input value={p.prenom} onChange={(e) => setP({ ...p, prenom: e.target.value })} className={inputCls} /></label>
           </div>
@@ -96,7 +96,7 @@ function Colonne({
             Inclure dans les destinataires des alertes e-mail
           </label>
           {err && <p className="text-destructive">{err}</p>}
-          <div className="flex flex-wrap justify-end gap-2 pt-1">
+          <div className="flex justify-end gap-2 pt-1">
             <button type="button" onClick={() => { setOuvert(false); setErr(null); }} className="rounded-md border border-border px-2.5 py-1">Annuler</button>
             <button type="button" disabled={busy} onClick={valider} className="rounded-md bg-uk-blue px-2.5 py-1 font-semibold text-primary-foreground disabled:opacity-50">Ajouter</button>
           </div>

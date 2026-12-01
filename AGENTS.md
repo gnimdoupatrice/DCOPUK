@@ -11,9 +11,7 @@
 
 ## Architecture
 
-- Keep private-space navigation in `PrivateHeader` with a constrained mobile grid, fluid accessible icon actions and desktop labels; this prevents action rows from widening the page without changing permissions.
-
-- Use shared `dcop-fields`, `dcop-columns` and `dcop-table` layouts for private forms and lists; flexible wrapping and labelled mobile rows adapt to available space without hiding overflow or changing business rules.
+- Keep private-space navigation in `PrivateHeader` with a constrained mobile grid, compact accessible icon actions and desktop labels; this prevents action rows from widening the page without changing permissions.
 
 - Portail DCOP à deux onglets : la vitrine publique « Service Public » vit sur `/` (src/routes/index.tsx), l'espace « Service Privé » sur `/service-prive` (placeholder noindex en attendant l'authentification). Le header partagé ne contient que le logo et les deux onglets, via `src/components/dcop/SiteHeader.tsx`; le footer institutionnel bleu `#223ea4` vit dans `UkFooter.tsx`, conformément au site mère.
 - Les 5 cartes « Accès rapides » redirigent en externe vers les pages officielles univkara.tg (`target="_blank" rel="noopener noreferrer"`) — ne jamais dupliquer ces contenus en interne, et ne jamais réintroduire de section Actualités/Opportunités (exclue par le cahier des charges).

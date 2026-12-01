@@ -84,9 +84,9 @@ export function Corbeille({
   }
 
   return (
-    <div className="dcop-private fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-foreground/40 p-4" role="dialog" aria-modal="true">
-      <div className="min-w-0 w-full max-w-4xl rounded-xl bg-card shadow-xl">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-4">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-foreground/40 p-4" role="dialog" aria-modal="true">
+      <div className="w-full max-w-4xl rounded-xl bg-card shadow-xl">
+        <div className="flex items-center justify-between border-b border-border p-4">
           <div>
             <h2 className="font-display text-lg font-bold text-foreground">Corbeille</h2>
             <p className="text-xs text-muted-foreground">Conventions restaurables pendant {CORBEILLE_JOURS} jours, puis supprimées définitivement. Aucune alarme ni e-mail n'est émis pendant ce séjour.</p>
@@ -115,8 +115,8 @@ export function Corbeille({
             <p className="flex items-center gap-2 font-semibold text-foreground"><AlertTriangle className="h-4 w-4 text-destructive" /> Alerte déjà passée</p>
             <p className="mt-1 text-muted-foreground">La date d'alerte de « {etape.c.partenaire_nom} » est déjà passée. Choisissez avant de restaurer :</p>
             <div className="mt-3 flex flex-wrap items-end gap-2">
-              <label className="min-w-0 flex-[1_1_10rem] text-xs">Nouvelle date<input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="mt-1 block min-w-0 w-full rounded-md border border-input bg-background px-2 py-1.5 text-sm" /></label>
-              <label className="min-w-0 flex-[1_1_10rem] text-xs">Heure<input type="time" value={heure} onChange={(e) => setHeure(e.target.value)} className="mt-1 block min-w-0 w-full rounded-md border border-input bg-background px-2 py-1.5 text-sm" /></label>
+              <label className="text-xs">Nouvelle date<input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="mt-1 block rounded-md border border-input bg-background px-2 py-1.5 text-sm" /></label>
+              <label className="text-xs">Heure<input type="time" value={heure} onChange={(e) => setHeure(e.target.value)} className="mt-1 block rounded-md border border-input bg-background px-2 py-1.5 text-sm" /></label>
               <button
                 disabled={busy || !date || new Date(`${date}T${heure}`).getTime() <= Date.now()}
                 onClick={() => void restaurerEffectif(etape.c, { date_alerte: date, heure_alerte: heure, alarme_reportee_jusqu_a: null, alarme_arretee_le: null }, `Alerte reprogrammée au ${formatDate(date)} à ${heure}`)}
@@ -128,24 +128,24 @@ export function Corbeille({
           </div>
         )}
 
-        <div className="min-w-0 p-4">
+        <div className="overflow-x-auto p-4">
           {corbeille.length === 0 ? (
             <p className="py-8 text-center text-sm text-muted-foreground">La corbeille est vide.</p>
           ) : (
-            <table className="dcop-table text-sm">
+            <table className="w-full text-sm">
               <thead className="text-left text-xs uppercase text-muted-foreground">
                 <tr><th className="p-2">Partenaire</th><th className="p-2">Pôle</th><th className="p-2">Mise en corbeille</th><th className="p-2">Motif</th><th className="p-2">Purge</th><th className="p-2 text-right">Actions</th></tr>
               </thead>
               <tbody>
                 {corbeille.map((c) => (
                   <tr key={c.id} className="border-t border-border">
-                    <td data-label="Partenaire" data-full="true" className="p-2 font-semibold text-foreground">{c.partenaire_nom}</td>
-                    <td data-label="Pôle" className="p-2">{c.pole}</td>
-                    <td data-label="Mise en corbeille" className="p-2">{c.supprime_le ? new Date(c.supprime_le).toLocaleString("fr-FR") : "—"}</td>
-                    <td data-label="Motif" data-full="true" className="p-2 text-muted-foreground">{c.motif_suppression || "—"}</td>
-                    <td data-label="Purge" className="p-2"><span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold">{joursAvantPurge(c)} j restants</span></td>
-                    <td data-label="Actions" data-full="true" className="p-2">
-                      <div className="flex flex-wrap justify-start gap-1.5">
+                    <td className="p-2 font-semibold text-foreground">{c.partenaire_nom}</td>
+                    <td className="p-2">{c.pole}</td>
+                    <td className="p-2">{c.supprime_le ? new Date(c.supprime_le).toLocaleString("fr-FR") : "—"}</td>
+                    <td className="p-2 text-muted-foreground">{c.motif_suppression || "—"}</td>
+                    <td className="p-2"><span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold">{joursAvantPurge(c)} j restants</span></td>
+                    <td className="p-2">
+                      <div className="flex justify-end gap-1.5">
                         <button disabled={busy} onClick={() => demarrerRestauration(c)} className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs font-semibold text-uk-blue hover:bg-muted"><RotateCcw className="h-3.5 w-3.5" /> Restaurer</button>
                         <button disabled={busy} onClick={() => void detruire(c)} className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs font-semibold text-destructive hover:bg-destructive hover:text-destructive-foreground"><Trash2 className="h-3.5 w-3.5" /> Supprimer définitivement</button>
                       </div>

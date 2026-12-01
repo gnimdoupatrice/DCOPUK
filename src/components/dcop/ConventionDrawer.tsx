@@ -1,6 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Archive, Briefcase, Download, FilePlus2, FileText, History, Pencil, Users, RotateCcw, Trash2, Upload, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { supabase } from "@/lib/supabase";
 import { PointsFocauxEditor } from "@/components/dcop/PointsFocauxEditor";
 import { ProjetsEditor } from "@/components/dcop/ProjetsEditor";
@@ -27,7 +26,7 @@ import {
 } from "@/lib/conventions";
 
 const inputCls =
-  "mt-1 min-w-0 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-uk-blue focus:ring-2 focus:ring-uk-blue/20";
+  "mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-uk-blue focus:ring-2 focus:ring-uk-blue/20";
 
 export async function envoyerPdf(conventionId: string, file: File): Promise<string | null> {
   if (file.type !== "application/pdf") return "Seuls les fichiers PDF sont acceptés.";
@@ -243,15 +242,15 @@ export function ConventionDrawer({
   }
 
   return (
-    <div className="dcop-private fixed inset-0 z-40 flex justify-end bg-foreground/40" onClick={onClose}>
+    <div className="fixed inset-0 z-40 flex justify-end bg-foreground/40" onClick={onClose}>
       <aside
         role="dialog"
         aria-label={`Convention ${c.partenaire_nom}`}
         onClick={(e) => e.stopPropagation()}
-        className="flex min-w-0 h-full w-full max-w-xl flex-col overflow-y-auto bg-card shadow-2xl"
+        className="flex h-full w-full max-w-xl flex-col overflow-y-auto bg-card shadow-2xl"
       >
-        <div className="sticky top-0 z-10 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-b border-border bg-uk-blue px-4 py-5 sm:px-6 text-primary-foreground">
-          <div className="min-w-0">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-border bg-uk-blue px-6 py-5 text-primary-foreground">
+          <div>
             <p className="text-xs uppercase tracking-wide opacity-80">{c.pole}</p>
             <h3 className="text-lg font-bold">{c.partenaire_nom}</h3>
             <p className="text-sm opacity-90">{c.cadre_juridique}</p>
@@ -272,7 +271,7 @@ export function ConventionDrawer({
           </div>
         </div>
 
-        <div className="min-w-0 space-y-6 px-4 py-6 sm:px-6">
+        <div className="space-y-6 px-6 py-6">
           {/* Décompte */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-4">
             <div>
@@ -296,7 +295,7 @@ export function ConventionDrawer({
           </div>
 
           {/* Données */}
-          <dl className="dcop-fields text-sm">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
             <Item label="Partenaire" value={c.partenaire_nom} full />
             <Item label="Pays" value={c.partenaire_pays} />
             <Item label="Ville" value={c.partenaire_ville || "—"} />
@@ -361,7 +360,7 @@ export function ConventionDrawer({
           {/* Actions */}
           <div>
             <p className="mb-2 text-sm font-semibold text-foreground">Actions du Directeur</p>
-            <div className="dcop-fields">
+            <div className="grid grid-cols-2 gap-2">
               <ActionBtn icon={FilePlus2} label="Reconduire / avenant" onClick={() => setPanel(panel === "avenant" ? null : "avenant")} tone="bg-uk-green text-white" />
               {c.archived ? (
                 <ActionBtn icon={RotateCcw} label="Réactiver" onClick={restaurer} tone="bg-uk-orange text-white" />
@@ -381,7 +380,7 @@ export function ConventionDrawer({
                 <p className="text-sm">
                   Nouvelle échéance : <strong>{nouvelleEcheance ? formatDate(nouvelleEcheance) : "—"}</strong>
                 </p>
-                <div className="dcop-fields">
+                <div className="grid grid-cols-2 gap-3">
                   <label className="block text-xs font-medium text-muted-foreground">
                     Nouvelle date d'alerte
                     <input
@@ -452,7 +451,7 @@ export function ConventionDrawer({
 
 function Item({ label, value, full }: { label: string; value: string; full?: boolean }) {
   return (
-    <div className={full ? "dcop-field-full" : "min-w-0"}>
+    <div className={full ? "col-span-2" : ""}>
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="font-medium text-foreground">{value}</dd>
     </div>
@@ -461,8 +460,8 @@ function Item({ label, value, full }: { label: string; value: string; full?: boo
 
 function ActionBtn({ icon: Icon, label, onClick, tone, disabled, title }: { icon: typeof Pencil; label: string; onClick: () => void; tone: string; disabled?: boolean; title?: string }) {
   return (
-    <Button variant="outline" type="button" onClick={onClick} disabled={disabled} title={title} className={`inline-flex h-auto min-w-0 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 ${tone}`}>
-      <Icon className="h-4 w-4 shrink-0" /> {label}
-    </Button>
+    <button type="button" onClick={onClick} disabled={disabled} title={title} className={`inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 ${tone}`}>
+      <Icon className="h-4 w-4" /> {label}
+    </button>
   );
 }

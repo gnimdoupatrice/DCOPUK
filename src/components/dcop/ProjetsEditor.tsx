@@ -4,7 +4,7 @@ import { formatDate } from "@/lib/conventions";
 import { DEVISES, budgetEnFcfa, formatMontant, projetVide, validerProjet, type ProjetSaisie } from "@/lib/projets";
 
 const inputCls =
-  "mt-1 min-w-0 w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-sm text-foreground outline-none focus:border-uk-blue focus:ring-2 focus:ring-uk-blue/20";
+  "mt-1 w-full rounded-md border border-input bg-background px-2.5 py-1.5 text-sm text-foreground outline-none focus:border-uk-blue focus:ring-2 focus:ring-uk-blue/20";
 
 type Item = ProjetSaisie & { id?: string };
 
@@ -60,8 +60,8 @@ export function ProjetsEditor({
     <div className="space-y-2">
       {items.length === 0 && edition === null && <p className="text-xs text-muted-foreground">Aucun projet ou réalisation enregistré.</p>}
       {items.map((it, i) => (
-        <div key={it.id ?? i} className="flex min-w-0 flex-wrap items-start justify-between gap-2 rounded-lg border border-border bg-card p-3 text-xs">
-          <div className="min-w-0 flex-[1_1_12rem] space-y-0.5">
+        <div key={it.id ?? i} className="flex items-start justify-between gap-2 rounded-lg border border-border bg-card p-3 text-xs">
+          <div className="min-w-0 space-y-0.5">
             <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground"><Briefcase className="h-3.5 w-3.5 shrink-0 text-uk-green" />{it.titre}</p>
             {(it.date_debut || it.date_fin) && <p className="text-muted-foreground">Période : {formatDate(it.date_debut)} → {formatDate(it.date_fin)}</p>}
             {it.budget_montant != null && (
@@ -88,14 +88,14 @@ export function ProjetsEditor({
         <div className="space-y-2 rounded-xl border border-uk-green/40 bg-uk-green/5 p-3 text-xs text-muted-foreground">
           <p className="text-sm font-semibold text-foreground">{edition === "new" ? "Nouveau projet / réalisation" : "Modifier le projet"}</p>
           <label className="block">Intitulé du projet *<input value={p.titre} onChange={(e) => setP({ ...p, titre: e.target.value })} className={inputCls} /></label>
-          <div className="dcop-fields">
+          <div className="grid grid-cols-2 gap-2">
             <label>Date de début<input type="date" value={p.date_debut ?? ""} onChange={(e) => setP({ ...p, date_debut: e.target.value })} className={inputCls} /></label>
             <label>Date de fin<input type="date" min={p.date_debut ?? undefined} value={p.date_fin ?? ""} onChange={(e) => setP({ ...p, date_fin: e.target.value })} className={inputCls} /></label>
           </div>
           <label className="block">Description / objectifs<textarea rows={2} value={p.description ?? ""} onChange={(e) => setP({ ...p, description: e.target.value })} className={inputCls} /></label>
           <label className="block">Activités concrètes menées<textarea rows={2} value={p.activites ?? ""} onChange={(e) => setP({ ...p, activites: e.target.value })} className={inputCls} /></label>
-          <div className="dcop-fields">
-            <label className="dcop-field-wide">Budget<input type="number" min={0} step="any" value={p.budget_montant ?? ""} onChange={(e) => setP({ ...p, budget_montant: e.target.value === "" ? null : Number(e.target.value) })} className={inputCls} /></label>
+          <div className="grid grid-cols-3 gap-2">
+            <label className="col-span-2">Budget<input type="number" min={0} step="any" value={p.budget_montant ?? ""} onChange={(e) => setP({ ...p, budget_montant: e.target.value === "" ? null : Number(e.target.value) })} className={inputCls} /></label>
             <label>Devise
               <select value={p.budget_devise ?? "FCFA"} onChange={(e) => setP({ ...p, budget_devise: e.target.value })} className={inputCls}>
                 {DEVISES.map((d) => <option key={d}>{d}</option>)}
@@ -103,13 +103,13 @@ export function ProjetsEditor({
             </label>
           </div>
           {p.budget_montant != null && p.budget_devise !== "FCFA" && <p className="font-medium text-uk-blue">≈ {formatMontant(budgetEnFcfa(p))}</p>}
-          <div className="dcop-fields">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <label>Apport de l'Université de Kara<input value={p.apport_kara ?? ""} onChange={(e) => setP({ ...p, apport_kara: e.target.value })} className={inputCls} /></label>
             <label>Apport du partenaire<input value={p.apport_partenaire ?? ""} onChange={(e) => setP({ ...p, apport_partenaire: e.target.value })} className={inputCls} /></label>
           </div>
           <label className="block">Retombées & leçons apprises<textarea rows={2} value={p.lecons_apprises ?? ""} onChange={(e) => setP({ ...p, lecons_apprises: e.target.value })} className={inputCls} /></label>
           {err && <p className="text-destructive">{err}</p>}
-          <div className="flex flex-wrap justify-end gap-2">
+          <div className="flex justify-end gap-2">
             <button type="button" onClick={() => setEdition(null)} className="rounded-md border border-border px-3 py-1.5">Annuler</button>
             <button type="button" disabled={busy} onClick={valider} className="rounded-md bg-uk-green px-3 py-1.5 font-semibold text-white disabled:opacity-50">
               {edition === "new" ? "Ajouter le projet" : "Enregistrer"}

@@ -35,9 +35,9 @@ export function InstallPwa() {
   if (hidden || (!evt && !ios)) return null;
 
   return (
-    <div className="dcop-private fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-md flex-wrap items-center gap-3 rounded-xl bg-uk-blue p-3 text-primary-foreground shadow-xl">
-      <img src="/icon-192.png" alt="" className="h-10 w-10 shrink-0 rounded-lg bg-card" />
-      <div className="min-w-0 flex-[1_1_10rem] text-sm">
+    <div className="fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-md items-center gap-3 rounded-xl bg-uk-blue p-3 text-primary-foreground shadow-xl">
+      <img src="/icon-192.png" alt="" className="h-10 w-10 rounded-lg bg-card" />
+      <div className="flex-1 text-sm">
         <p className="font-semibold">Installer l'application DCOP</p>
         {ios ? (
           <p className="text-xs opacity-90">
