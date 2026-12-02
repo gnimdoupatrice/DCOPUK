@@ -2,15 +2,16 @@
 
 ## Navigation mobile de l’espace privé
 
+- [x] Centrer les boutons de navigation et retirer « Tester » des notifications, sans supprimer les autres textes.
 - [x] Compacter les actions de navigation sans changer les droits ; contrôle isolé de la barre et des clics à 320, 360, 393, 640, 768 et 1280 px, sans débordement. Session réelle non accessible depuis cet environnement.
 
 ## Tâche 3.4 — Notifications Push PWA
 
 - [x] Corriger l’activation avec le worker de notifications directement servi sur Vercel, sans dépendre de `/sw.js` absent.
-- [ ] Redéployer cette correction sur Vercel et vérifier Activer puis Tester avec un compte actif — déploiement externe et appareil requis.
+- [ ] Redéployer sur Vercel et vérifier l’activation puis la réception d’une alerte réelle, avec son/vibration selon l’appareil — déploiement externe et appareil requis.
 
 - [x] Finaliser l’envoi protégé, le regroupement, les quittances et les reprises limitées.
-- [x] Ajouter activation, désactivation, test et gestion des appareils dans l’espace privé.
+- [x] Ajouter activation, désactivation et gestion des appareils dans l’espace privé ; bouton de test retiré à la demande.
 - [x] Ajouter le lien vers la convention, les protections des abonnements et les tests.
 - [x] Documenter les clés VAPID et les scripts à appliquer sur Vercel et la base externe (`supabase/push-configuration.md`).
 - [ ] Vérifier la réception réelle sur appareils — nécessite clés VAPID, scripts et compte DCOP actif.

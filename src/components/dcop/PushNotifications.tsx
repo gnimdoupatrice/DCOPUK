@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Bell, BellOff, Send, Smartphone, Trash2, RefreshCw, ChevronDown } from 'lucide-react';
+import { Bell, BellOff, Smartphone, Trash2, RefreshCw, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/lib/supabase';
 import { appelerPush, clePushOctets, nomAppareilPush, servicePush, supportPush, type AppareilPush } from '@/lib/push';
@@ -116,11 +116,6 @@ export function PushNotifications() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {actuel ? <Button variant="outline" disabled={busy} onClick={() => void retirer(actuel)}><BellOff /> Désactiver</Button> : <Button disabled={busy || !actif || !config || support !== 'compatible' || permission === 'denied'} onClick={() => void operation(activer)}><Bell /> Activer</Button>}
-          <Button variant="outline" disabled={busy || !actif || !actuel || support !== 'compatible' || permission !== 'granted'} onClick={() => void operation(async () => {
-            if (!actuel) return;
-            await appelerPush({ action: 'test', abonnementId: actuel.id });
-            setMessage('Test envoyé. Vérifiez les notifications de cet appareil.');
-          })}><Send /> Tester</Button>
           <Button variant="ghost" aria-expanded={ouvert} onClick={() => setOuvert(!ouvert)}><Smartphone /> Mes appareils ({appareils.length}) <ChevronDown /></Button>
           <Button variant="ghost" size="icon" title="Actualiser les appareils" aria-label="Actualiser les appareils" disabled={busy} onClick={() => void operation(charger)}><RefreshCw className={busy ? 'animate-spin' : ''} /></Button>
         </div>

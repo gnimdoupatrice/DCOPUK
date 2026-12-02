@@ -10,6 +10,8 @@ self.addEventListener("push", (event) => {
       body: d.body || "",
       tag: d.tag || "dcop",
       renotify: true,
+      silent: false,
+      vibrate: [200, 100, 200],
       requireInteraction: !d.test,
       icon: "/icon-192.png",
       badge: "/icon-192.png",

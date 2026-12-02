@@ -28,7 +28,7 @@ export function PrivateHeader({ email, directeur, corbeilleCount, pendingCount, 
             <p className="text-xs opacity-80">Veille & alertes — Conventions et partenariats</p>
           </div>
         </div>
-        <nav aria-label="Navigation de l’espace privé" className="col-span-2 flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
+        <nav aria-label="Navigation de l’espace privé" className="col-span-2 flex w-full min-w-0 flex-wrap items-center justify-center gap-2 sm:w-auto sm:gap-3">
           <Button asChild variant="outline" className={actionClass} title="Retour au Service Public" aria-label="Retour au Service Public">
             <Link to="/"><ArrowLeft /><span className="hidden sm:inline">Service Public</span></Link>
           </Button>
